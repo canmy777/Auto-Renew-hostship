@@ -1,0 +1,13 @@
+services:
+  hostship-renew:
+    image: ghcr.io/canmy777/hostship-renew:latest
+    container_name: hostship-renew
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # 管理页面登录密码, 务必改掉
+      ADMIN_PASSWORD: "change-me"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/data
